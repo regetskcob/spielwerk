@@ -17,6 +17,7 @@ Spielwerk weicht an vier Stellen ab, und nur dort:
 | Flächen deckend | Platte zu 94 % gefüllt | Die Welt bleibt unter den Ecken ahnbar; kein Weichzeichner, der kostet bei jedem Bild Akku. |
 | Radien 8 und 14 | 20 (Platte, Karte), 28 (Menüplatte), Pille | Eine Platte ist ein Gegenstand über der Welt, kein Bereich einer Seite. |
 | Literata für Überschriften | Playfair Display (`SwDisplay.playfair`), im Paket | Die Titelschrift aus Bahnbaron, für alle Spiele gleich (Daniel, 09.12.2026). Ein Spiel kann eine andere setzen, braucht aber einen Grund. Alles andere bleibt Mona Sans und Monaspace. |
+| Kennungen in Versalien | keine Versalien | Texte stehen, wie man sie schreibt; kein Baustein schreibt groß, auch nicht `uppercase` in `SwDisplay` ohne Not (Daniel, 09.12.2026: „CAPSLOCK weitestgehend vermeiden“). Die Serife nur für den Namen des Spiels und die Titel der geteilten Blätter. |
 
 Dazu kommt Touch-Dichte auf jeder Plattform: Menüs eines Spiels werden mit Daumen, Controller
 oder Fernbedienung so oft bedient wie mit der Maus.

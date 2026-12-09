@@ -145,7 +145,7 @@ class SwNearby extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Kennung(title ?? strings.nearby)),
+            Expanded(child: _Mark(title ?? strings.nearby)),
             if (searching)
               Semantics(
                 label: strings.searching,
@@ -235,7 +235,7 @@ class SwCodeCard extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Kennung(strings.code),
+        _Mark(strings.code),
         Semantics(
           label: '${strings.code} ${code.split('').join(' ')}',
           button: onCopy != null ? true : null,
@@ -491,6 +491,26 @@ class SwSeats extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// A small heading inside a pairing block, written as it stands. Not
+/// Horizont's `Kennung`: Spielwerk sets nothing in capitals.
+class _Mark extends StatelessWidget {
+  const _Mark(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = HorizontTheme.of(context).colors;
+    return Text(
+      text,
+      style: horizontTextStyle(
+        HzType.caption,
+        c.textMuted,
+      ).copyWith(fontWeight: FontWeight.w600),
     );
   }
 }
