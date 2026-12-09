@@ -168,6 +168,9 @@ TextStyle _voice(SwDisplay d, double size, double line, Color color) =>
       fontVariations: d.variable
           ? [FontVariation('wght', d.weight.value.toDouble())]
           : null,
+      // Figures as tall as the capitals: a headline counts waves and
+      // steps, and old-style figures sink between capitals.
+      fontFeatures: const [FontFeature.liningFigures()],
       letterSpacing: d.tracking * size,
       color: color,
       leadingDistribution: TextLeadingDistribution.even,
