@@ -24,6 +24,14 @@ class SwDisplay {
     tracking: 0.03,
   );
 
+  /// Mona Sans in extra bold, Horizont's own face: for a game whose pages
+  /// should carry no serif at all (Panzergefecht).
+  static const sans = SwDisplay(
+    family: HzFont.sans,
+    package: 'horizont',
+    weight: FontWeight.w800,
+  );
+
   /// Font family as declared by the game (or by [package]).
   final String family;
 
