@@ -1,0 +1,74 @@
+import 'package:flutter/widgets.dart';
+import 'package:horizont/horizont.dart';
+
+/// The voice of a game's name and headlines: the one place where two games
+/// on Spielwerk are meant to look different.
+@immutable
+class SwDisplay {
+  /// Creates a display voice.
+  const SwDisplay({
+    required this.family,
+    this.package,
+    this.weight = FontWeight.w900,
+    this.uppercase = false,
+    this.tracking = 0,
+    this.variable = false,
+  });
+
+  /// Font family as declared by the game (or by [package]).
+  final String family;
+
+  /// The package that bundles the family, if not the game itself.
+  final String? package;
+
+  /// Weight of the name and the headlines.
+  final FontWeight weight;
+
+  /// Whether headlines are set in capitals. Widgets of Spielwerk uppercase
+  /// the text themselves; the game's strings stay in normal case.
+  final bool uppercase;
+
+  /// Letter spacing in em.
+  final double tracking;
+
+  /// Whether the family is a variable font that needs a `wght` variation
+  /// to reach [weight].
+  final bool variable;
+
+  /// [text] as this voice writes it.
+  String write(String text) => uppercase ? text.toUpperCase() : text;
+}
+
+/// A game on Spielwerk: its Horizont product (accent, neutrals, mark), its
+/// display voice and the few decisions the system leaves to it.
+@immutable
+class SwGame {
+  /// Creates a game.
+  const SwGame({
+    required this.product,
+    required this.display,
+    this.brightness,
+    this.inkLight,
+    this.inkMutedLight,
+  });
+
+  /// Accent, neutrals and mark, as for every product on Horizont.
+  final HorizontProduct product;
+
+  /// The voice of the name and the headlines.
+  final SwDisplay display;
+
+  /// A fixed brightness for a game that is played on one ground only
+  /// (Panzergefecht: dark). `null` follows the system.
+  final Brightness? brightness;
+
+  /// Ink on the light ground, where the game wants a tinted one instead of
+  /// Horizont's near-black (Bahnbaron: Nachtblau on cream).
+  final Color? inkLight;
+
+  /// Secondary ink on the light ground; needs 4.5:1 on the light surface.
+  final Color? inkMutedLight;
+
+  /// The game's name.
+  String get name => product.displayName;
+}

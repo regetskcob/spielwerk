@@ -1,0 +1,27 @@
+name: spielwerk
+description: >-
+  Spielwerk, the design system for the games of Kalkar IT: floating plates
+  over a living world, and the shared flows (onboarding, start page,
+  settings with the kids' mode, pairing) on top of Horizont's tokens.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  horizont:
+    git:
+      url: https://github.com/regetskcob/horizont.git
+      path: flutter
+      ref: v0.26.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

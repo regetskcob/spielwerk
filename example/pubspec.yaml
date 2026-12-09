@@ -1,0 +1,26 @@
+name: spielwerk_example
+description: The example page of Spielwerk, every building block and flow with two sample games.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  spielwerk:
+    path: ..
+  horizont:
+    git:
+      url: https://github.com/regetskcob/horizont.git
+      path: flutter
+      ref: v0.26.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
