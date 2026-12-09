@@ -73,6 +73,8 @@ class SwOnboarding extends StatefulWidget {
     this.audience,
     this.backdrop,
     this.canSkip = false,
+    this.onPage,
+    this.extra,
     super.key,
   });
 
@@ -95,6 +97,14 @@ class SwOnboarding extends StatefulWidget {
   /// Whether a skip button is shown.
   final bool canSkip;
 
+  /// Called when a page comes up (0 is the first after the question), for
+  /// a game that reads its pages aloud. `page` is -1 on the question.
+  final void Function(SwAudience? audience, int page)? onPage;
+
+  /// A control beside "skip" on the pages (hear it again).
+  final Widget Function(BuildContext context, SwAudience? audience, int page)?
+  extra;
+
   /// The shared words.
   final SwStrings strings;
 
@@ -107,13 +117,24 @@ class _SwOnboardingState extends State<SwOnboarding> {
   late bool _asking = widget.audiences.isNotEmpty && widget.audience == null;
   int _page = 0;
 
-  void _choose(SwAudience a) => setState(() {
+  @override
+  void initState() {
+    super.initState();
+    if (!_asking) widget.onPage?.call(_audience, 0);
+  }
+
+  void _go(VoidCallback change) {
+    setState(change);
+    widget.onPage?.call(_audience, _asking ? -1 : _page);
+  }
+
+  void _choose(SwAudience a) => _go(() {
     _audience = a;
     _asking = false;
     _page = 0;
   });
 
-  void _back() => setState(() {
+  void _back() => _go(() {
     if (_page > 0) {
       _page--;
     } else if (widget.audiences.isNotEmpty) {
@@ -226,7 +247,7 @@ class _SwOnboardingState extends State<SwOnboarding> {
                   autofocus: true,
                   onPressed: last
                       ? () => widget.onDone(_audience)
-                      : () => setState(() => _page++),
+                      : () => _go(() => _page++),
                   child: Text(last ? s.done : s.next),
                 ),
               ),
@@ -264,15 +285,23 @@ class _SwOnboardingState extends State<SwOnboarding> {
                       ),
                     ),
                   ),
-                  if (widget.canSkip)
+                  if (!_asking && (widget.canSkip || widget.extra != null))
                     Align(
                       alignment: AlignmentDirectional.topEnd,
                       child: SwPlate(
                         radius: 999,
                         padding: EdgeInsets.zero,
-                        child: TextButton(
-                          onPressed: () => widget.onDone(_audience),
-                          child: Text(s.skip),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (widget.extra case final extra?)
+                              extra(context, _audience, _page),
+                            if (widget.canSkip)
+                              TextButton(
+                                onPressed: () => widget.onDone(_audience),
+                                child: Text(s.skip),
+                              ),
+                          ],
                         ),
                       ),
                     ),

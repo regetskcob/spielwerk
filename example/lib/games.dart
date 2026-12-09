@@ -36,12 +36,6 @@ const rail = SwGame(
       textFaint: Color(0xFF7F88A8),
     ),
   ),
-  display: SwDisplay(
-    family: HzFont.serif,
-    package: HzFont.package,
-    weight: FontWeight.w600,
-    tracking: 0.02,
-  ),
   inkLight: Color(0xFF1C2541),
   inkMutedLight: Color(0xFF4A5372),
 );
@@ -74,12 +68,6 @@ const field = SwGame(
       textMuted: Color(0xFFB4BA9E),
       textFaint: Color(0xFF7D8466),
     ),
-  ),
-  display: SwDisplay(
-    family: HzFont.sansExpanded,
-    package: HzFont.package,
-    uppercase: true,
-    tracking: 0.02,
   ),
   brightness: Brightness.dark,
 );

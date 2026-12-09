@@ -25,3 +25,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - fonts/Playfair-OFL.txt
+  fonts:
+    - family: Playfair
+      fonts:
+        - asset: fonts/PlayfairDisplay.ttf

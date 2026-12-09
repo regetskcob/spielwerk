@@ -16,7 +16,7 @@ Spielwerk weicht an vier Stellen ab, und nur dort:
 | Linien statt Schatten, nichts schwebt | `SwPlate` schwebt mit Schatten und heller Kante | Über einem bewegten Bild trägt eine Haarlinie nicht. Die Platte muss sich vom Bild lösen, sonst liest man sie nicht. |
 | Flächen deckend | Platte zu 94 % gefüllt | Die Welt bleibt unter den Ecken ahnbar; kein Weichzeichner, der kostet bei jedem Bild Akku. |
 | Radien 8 und 14 | 20 (Platte, Karte), 28 (Menüplatte), Pille | Eine Platte ist ein Gegenstand über der Welt, kein Bereich einer Seite. |
-| Literata für Überschriften | eine Titelschrift je Spiel (`SwDisplay`) | Der Name und die Überschriften sind der Charakter des Spiels. Alles andere bleibt Mona Sans und Monaspace. |
+| Literata für Überschriften | Playfair Display (`SwDisplay.playfair`), im Paket | Die Titelschrift aus Bahnbaron, für alle Spiele gleich (Daniel, 09.12.2026). Ein Spiel kann eine andere setzen, braucht aber einen Grund. Alles andere bleibt Mona Sans und Monaspace. |
 
 Dazu kommt Touch-Dichte auf jeder Plattform: Menüs eines Spiels werden mit Daumen, Controller
 oder Fernbedienung so oft bedient wie mit der Maus.
@@ -94,5 +94,7 @@ Knopf, nicht aufs Bild.
 
 - Horizont 0.26.2 und Flutter 3.47, weil beide Spiele dort stehen. Horizont 0.27 verlangt
   `material_ui`; das Heben geht nur für Spielwerk und beide Spiele zusammen.
-- Keine eigenen Schriften und kein QR-Zeichner im Paket: Titelschrift und QR-Widget bringt das
-  Spiel mit.
+- Playfair Display liegt im Paket (OFL, `fonts/Playfair-OFL.txt`). Kein QR-Zeichner: das
+  QR-Widget bringt das Spiel mit.
+- Eine Schrift des Spiels immer mit `package` angeben oder nicht erben lassen: Beim Mischen in
+  einen Horizont-Stil sucht Flutter sie sonst im Paket `horizont`.

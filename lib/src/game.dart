@@ -15,6 +15,15 @@ class SwDisplay {
     this.variable = false,
   });
 
+  /// Playfair Display in black, the voice Bahnbaron brought along and the
+  /// default of every game on Spielwerk. Bundled with this package.
+  static const playfair = SwDisplay(
+    family: 'Playfair',
+    package: 'spielwerk',
+    variable: true,
+    tracking: 0.03,
+  );
+
   /// Font family as declared by the game (or by [package]).
   final String family;
 
@@ -46,7 +55,7 @@ class SwGame {
   /// Creates a game.
   const SwGame({
     required this.product,
-    required this.display,
+    this.display = SwDisplay.playfair,
     this.brightness,
     this.inkLight,
     this.inkMutedLight,
@@ -55,7 +64,8 @@ class SwGame {
   /// Accent, neutrals and mark, as for every product on Horizont.
   final HorizontProduct product;
 
-  /// The voice of the name and the headlines.
+  /// The voice of the name and the headlines; Playfair unless the game
+  /// has a reason for another.
   final SwDisplay display;
 
   /// A fixed brightness for a game that is played on one ground only

@@ -154,6 +154,12 @@ class SwTheme extends ThemeExtension<SwTheme> {
 
 TextStyle _voice(SwDisplay d, double size, double line, Color color) =>
     TextStyle(
+      // Not inherited: merged into a style of another package, a family
+      // without a package of its own would be looked up in that package
+      // and not be found.
+      inherit: false,
+      textBaseline: TextBaseline.alphabetic,
+      decoration: TextDecoration.none,
       fontFamily: d.family,
       package: d.package,
       fontSize: size,
@@ -263,6 +269,11 @@ ThemeData buildSpielwerkTheme(
     // A control in focus (keyboard, remote, controller) takes the tint of
     // the selection instead of Material's grey.
     focusColor: c.accentTint,
+    // A line under a name in a list is prose in a game's menus, not a
+    // measured value.
+    listTileTheme: base.listTileTheme.copyWith(
+      subtitleTextStyle: horizontTextStyle(HzType.caption, c.textMuted),
+    ),
     bottomSheetTheme: base.bottomSheetTheme.copyWith(
       shape: sheet,
       showDragHandle: true,

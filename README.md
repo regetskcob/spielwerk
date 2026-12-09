@@ -24,7 +24,6 @@ Beide Pakete müssen auf denselben Horizont-Tag zeigen.
 ```dart
 const game = SwGame(
   product: myProduct,                 // HorizontProduct: Akzent, Neutrale, Marke
-  display: SwDisplay(family: 'Playfair', variable: true),
   inkLight: Color(0xFF1C2541),        // getönte Tinte auf hellem Grund, optional
 );
 

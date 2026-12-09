@@ -59,15 +59,19 @@ class SwToolBar extends StatelessWidget {
       radius: SwRadius.stage,
       padding: const EdgeInsets.all(6),
       child: Row(
-        children: [for (final t in tools) Expanded(child: _ToolButton(t))],
+        children: [for (final t in tools) Expanded(child: SwToolButton(t))],
       ),
     );
   }
 }
 
-class _ToolButton extends StatelessWidget {
-  const _ToolButton(this.tool);
+/// One tool of an [SwToolBar] on its own, for a bar a game lays out itself
+/// (tools in groups, a bar with a divider). Give each the same width.
+class SwToolButton extends StatelessWidget {
+  /// Creates the button for [tool].
+  const SwToolButton(this.tool, {super.key});
 
+  /// The tool it shows.
   final SwTool tool;
 
   @override

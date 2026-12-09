@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:horizont/testing.dart';
 import 'package:spielwerk/spielwerk.dart';
+import 'package:spielwerk/testing.dart';
 import 'package:spielwerk_example/games.dart';
 import 'package:spielwerk_example/main.dart';
 
@@ -10,12 +9,7 @@ import 'package:spielwerk_example/main.dart';
 /// are the visual reference of the system: a change here is a change of
 /// every game.
 void main() {
-  setUpAll(() async {
-    await loadHorizontFonts();
-    final icons = FontLoader('MaterialIcons')
-      ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
-    await icons.load();
-  });
+  setUpAll(loadSpielwerkFonts);
 
   Future<void> open(
     WidgetTester tester,
