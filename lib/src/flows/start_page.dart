@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:horizont/horizont.dart';
 
+import '../game.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets/cards.dart';
@@ -126,7 +127,9 @@ class SwStartPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final sw = SwTheme.of(context);
     final c = HorizontTheme.of(context).colors;
-    final name = sw.game.display.write(title ?? sw.game.name);
+    // The name speaks in the house voice, not in the game's: see
+    // [SwTheme.wordmark].
+    final name = SwDisplay.playfair.write(title ?? sw.game.name);
     final plate = SwPlate(
       radius: SwRadius.stage,
       padding: const EdgeInsets.all(HzSpace.s16),
@@ -196,7 +199,7 @@ class SwStartPage extends StatelessWidget {
                         child: Text(
                           name,
                           maxLines: 1,
-                          style: sw.display.copyWith(
+                          style: sw.wordmark.copyWith(
                             color: sw.onWorld,
                             shadows: const [
                               Shadow(blurRadius: 12, color: Color(0x8A000000)),

@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:horizont/horizont.dart';
 
-/// The voice of a game's name and headlines: the one place where two games
-/// on Spielwerk are meant to look different.
+/// The voice of a game's headlines: the one place where two games on
+/// Spielwerk are meant to look different. The name of a game on its start
+/// page is not the game's to set: it always speaks in [playfair], the house
+/// voice (see `SwTheme.wordmark`).
 @immutable
 class SwDisplay {
   /// Creates a display voice.
@@ -16,7 +18,9 @@ class SwDisplay {
   });
 
   /// Playfair Display in black, the voice Bahnbaron brought along and the
-  /// default of every game on Spielwerk. Bundled with this package.
+  /// house voice of the games of Kalkar IT: every game's name on its start
+  /// page is set in it, and little else. Also the default display voice of
+  /// a game. Bundled with this package.
   static const playfair = SwDisplay(
     family: 'Playfair',
     package: 'spielwerk',
@@ -24,8 +28,9 @@ class SwDisplay {
     tracking: 0.03,
   );
 
-  /// Mona Sans in extra bold, Horizont's own face: for a game whose pages
-  /// should carry no serif at all (Panzergefecht).
+  /// Mona Sans in extra bold, Horizont's own face: for a game whose
+  /// headlines should carry no serif (Panzergefecht). Its name on the
+  /// start page stays in [playfair].
   static const sans = SwDisplay(
     family: HzFont.sans,
     package: 'horizont',

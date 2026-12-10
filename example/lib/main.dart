@@ -428,7 +428,9 @@ class _Blocks extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.all(HzSpace.s16),
             children: [
-              Text(sw.game.display.write(sw.game.name), style: sw.headline),
+              // The house voice, kept for the name on the start page.
+              Text(sw.game.name, style: sw.wordmark),
+              Text(sw.game.display.write('Überschrift'), style: sw.headline),
               Text('Titel einer Platte', style: sw.title),
               head('Platte'),
               const SwPlate(child: Text('Eine Platte schwebt über der Welt.')),

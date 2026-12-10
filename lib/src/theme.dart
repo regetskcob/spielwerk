@@ -50,6 +50,7 @@ class SwTheme extends ThemeExtension<SwTheme> {
     required this.onToast,
     required this.toastSign,
     required this.onWorld,
+    required this.wordmark,
     required this.display,
     required this.headline,
     required this.title,
@@ -92,7 +93,12 @@ class SwTheme extends ThemeExtension<SwTheme> {
   /// accent of the dark ground, whatever the theme.
   final Color onWorld;
 
-  /// The name of the game on its start page.
+  /// The name of the game on its start page, in the house voice (Playfair
+  /// Display) whatever the game's own display voice is: the one line that
+  /// ties the games of Kalkar IT together. Used for nothing else.
+  final TextStyle wordmark;
+
+  /// The largest headline in the game's own display voice.
   final TextStyle display;
 
   /// Headline of a screen (round over, waiting room, a chapter).
@@ -116,6 +122,7 @@ class SwTheme extends ThemeExtension<SwTheme> {
     Color? onToast,
     Color? toastSign,
     Color? onWorld,
+    TextStyle? wordmark,
     TextStyle? display,
     TextStyle? headline,
     TextStyle? title,
@@ -128,6 +135,7 @@ class SwTheme extends ThemeExtension<SwTheme> {
     onToast: onToast ?? this.onToast,
     toastSign: toastSign ?? this.toastSign,
     onWorld: onWorld ?? this.onWorld,
+    wordmark: wordmark ?? this.wordmark,
     display: display ?? this.display,
     headline: headline ?? this.headline,
     title: title ?? this.title,
@@ -145,6 +153,7 @@ class SwTheme extends ThemeExtension<SwTheme> {
       onToast: Color.lerp(onToast, other.onToast, t)!,
       toastSign: Color.lerp(toastSign, other.toastSign, t)!,
       onWorld: Color.lerp(onWorld, other.onWorld, t)!,
+      wordmark: TextStyle.lerp(wordmark, other.wordmark, t)!,
       display: TextStyle.lerp(display, other.display, t)!,
       headline: TextStyle.lerp(headline, other.headline, t)!,
       title: TextStyle.lerp(title, other.title, t)!,
@@ -234,6 +243,7 @@ ThemeData buildSpielwerkTheme(
     onToast: c.bg,
     toastSign: light ? game.product.dark.accent : game.product.light.accent,
     onWorld: game.product.dark.accent,
+    wordmark: _voice(SwDisplay.playfair, 40, 44, c.text),
     display: _voice(game.display, 40, 44, c.text),
     headline: _voice(game.display, 28, 34, c.text),
     title: _voice(

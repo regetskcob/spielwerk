@@ -63,6 +63,18 @@ void main() {
       expect(theme.extension<SwTheme>()!.game, _dark);
     });
 
+    test('the name on the start page speaks in the house voice, whatever '
+        'the game writes its headlines in', () {
+      for (final game in [_game, _dark]) {
+        final sw = buildSpielwerkTheme(
+          game,
+          Brightness.dark,
+        ).extension<SwTheme>()!;
+        expect(sw.wordmark.fontFamily, contains(SwDisplay.playfair.family));
+        expect(sw.headline.fontFamily, contains(game.display.family));
+      }
+    });
+
     test('the display voice writes capitals itself', () {
       expect(_dark.display.write('Runde vorbei'), 'RUNDE VORBEI');
       expect(_game.display.write('Runde vorbei'), 'Runde vorbei');
