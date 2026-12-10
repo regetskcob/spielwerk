@@ -16,7 +16,7 @@ dependencies:
   horizont:
     git: { url: https://github.com/regetskcob/horizont.git, path: flutter, ref: v0.26.2 }
   spielwerk:
-    git: { url: https://github.com/regetskcob/spielwerk.git, ref: v0.2.0 }
+    git: { url: https://github.com/regetskcob/spielwerk.git, ref: v0.2.1 }
 ```
 
 Beide Pakete müssen auf denselben Horizont-Tag zeigen.

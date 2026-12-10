@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.2.1
+
+`SwOnboarding.onChoose`: Das Spiel kann eine Antwort auf „Wer spielt?“ ablehnen, bevor die Karten
+aufgehen. So fragt ein Spiel, das den Kindermodus nur von Erwachsenen verlassen lässt, gleich bei der
+Wahl und nicht erst nach der letzten Karte.
+
 ## 0.2.0
 
 Playfair Display ist die Hausschrift der Spiele und wird wenig und gezielt gesetzt: Der Name des

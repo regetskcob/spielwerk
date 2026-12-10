@@ -3,7 +3,7 @@ description: >-
   Spielwerk, the design system for the games of Kalkar IT: floating plates
   over a living world, and the shared flows (onboarding, start page,
   settings with the kids' mode, pairing) on top of Horizont's tokens.
-version: 0.2.0
+version: 0.2.1
 publish_to: none
 
 environment:

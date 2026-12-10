@@ -218,6 +218,28 @@ void main() {
       expect(done, kid);
     });
 
+    testWidgets('a refused choice keeps the question up', (tester) async {
+      var allow = false;
+      await _pump(
+        tester,
+        SwOnboarding(
+          strings: _s,
+          audiences: const [kid, adult],
+          pages: pages,
+          onChoose: (a) async => allow,
+          onDone: (_) {},
+        ),
+      );
+      await tester.tap(find.text('Ein Kind'));
+      await tester.pumpAndSettle();
+      expect(find.text(_s.whoPlays), findsOneWidget);
+      expect(find.text('Hallo!'), findsNothing);
+      allow = true;
+      await tester.tap(find.text('Ein Kind'));
+      await tester.pumpAndSettle();
+      expect(find.text('Hallo!'), findsOneWidget);
+    });
+
     testWidgets('back from the first page returns to the question', (
       tester,
     ) async {

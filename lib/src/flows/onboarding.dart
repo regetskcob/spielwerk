@@ -74,6 +74,7 @@ class SwOnboarding extends StatefulWidget {
     this.backdrop,
     this.canSkip = false,
     this.onPage,
+    this.onChoose,
     this.extra,
     super.key,
   });
@@ -100,6 +101,12 @@ class SwOnboarding extends StatefulWidget {
   /// Called when a page comes up (0 is the first after the question), for
   /// a game that reads its pages aloud. `page` is -1 on the question.
   final void Function(SwAudience? audience, int page)? onPage;
+
+  /// Asked when an answer to "who is playing?" is tapped, before the pages
+  /// open; `false` keeps the question up. For a game that lets only a
+  /// grown-up leave its kids mode: it asks right here, at the choice, not
+  /// after the last page.
+  final Future<bool> Function(SwAudience audience)? onChoose;
 
   /// A control beside "skip" on the pages (hear it again).
   final Widget Function(BuildContext context, SwAudience? audience, int page)?
@@ -128,11 +135,15 @@ class _SwOnboardingState extends State<SwOnboarding> {
     widget.onPage?.call(_audience, _asking ? -1 : _page);
   }
 
-  void _choose(SwAudience a) => _go(() {
-    _audience = a;
-    _asking = false;
-    _page = 0;
-  });
+  Future<void> _choose(SwAudience a) async {
+    final allowed = await widget.onChoose?.call(a) ?? true;
+    if (!allowed || !mounted) return;
+    _go(() {
+      _audience = a;
+      _asking = false;
+      _page = 0;
+    });
+  }
 
   void _back() => _go(() {
     if (_page > 0) {
