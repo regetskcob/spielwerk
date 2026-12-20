@@ -3,8 +3,8 @@
 ## 0.3.0
 
 `SwCard` trägt den Look der Platte: helle Fläche, Plattenrand und Schatten statt der flachen,
-getönten Fläche. Karten in Blättern sehen damit aus wie die Platten daneben. Die gewählte Karte
-behält Tönung und Akzentrand.
+getönten Fläche. Karten in Blättern sehen damit aus wie die Platten daneben. Die gewählte Karte ist
+nur noch getönt, ohne dicken Akzentrand.
 
 ## 0.2.1
 

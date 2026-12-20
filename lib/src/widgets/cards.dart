@@ -43,7 +43,7 @@ class SwCard extends StatelessWidget {
   /// Opens what the card stands for.
   final VoidCallback? onTap;
 
-  /// Whether this is the current choice: tint and accent outline.
+  /// Whether this is the current choice: tinted, with the plain plate edge.
   final bool selected;
 
   /// A lower card for where several stand on a start page.
@@ -56,10 +56,7 @@ class SwCard extends StatelessWidget {
     final sw = SwTheme.of(context);
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(SwRadius.plate),
-      side: BorderSide(
-        color: selected ? c.accent : sw.plateEdge,
-        width: selected ? HzLine.focus : HzLine.hairline,
-      ),
+      side: BorderSide(color: sw.plateEdge),
     );
     final lead =
         leading ??
