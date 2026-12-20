@@ -3,7 +3,7 @@ import 'package:horizont/horizont.dart';
 
 import '../theme.dart';
 
-/// The one card of the menus: a sign, a name, one line under it, and
+/// The one card of the menus, with the surface, edge and lift of [SwPlate]: a sign, a name, one line under it, and
 /// sometimes a value at the end. Modes, save games, people nearby and the
 /// answers of "who is playing?" all use it, so every menu of every game is
 /// built from the same row.
@@ -53,10 +53,11 @@ class SwCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final hz = HorizontTheme.of(context);
     final c = hz.colors;
+    final sw = SwTheme.of(context);
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(SwRadius.plate),
       side: BorderSide(
-        color: selected ? c.accent : c.line,
+        color: selected ? c.accent : sw.plateEdge,
         width: selected ? HzLine.focus : HzLine.hairline,
       ),
     );
@@ -76,57 +77,64 @@ class SwCard extends StatelessWidget {
               ));
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: HzSpace.s4),
-      child: Material(
-        color: selected ? c.accentTint : c.sunken,
-        shape: shape,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: dense ? 56 : 68),
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: HzSpace.s12,
-                vertical: dense ? HzSpace.s8 : HzSpace.s12,
-              ),
-              child: Row(
-                children: [
-                  if (lead != null) ...[
-                    lead,
-                    const SizedBox(width: HzSpace.s12),
-                  ],
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          title,
-                          style: horizontTextStyle(
-                            HzType.body,
-                            c.text,
-                          ).copyWith(fontWeight: FontWeight.w600),
-                        ),
-                        if (subtitle case final s?)
+      // Like the plate: light, lifted, so cards look the same in every sheet.
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(SwRadius.plate),
+          boxShadow: sw.lift,
+        ),
+        child: Material(
+          color: selected ? c.accentTint : sw.plate,
+          shape: shape,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: dense ? 56 : 68),
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: HzSpace.s12,
+                  vertical: dense ? HzSpace.s8 : HzSpace.s12,
+                ),
+                child: Row(
+                  children: [
+                    if (lead != null) ...[
+                      lead,
+                      const SizedBox(width: HzSpace.s12),
+                    ],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
                           Text(
-                            s,
+                            title,
                             style: horizontTextStyle(
-                              HzType.caption,
-                              c.textMuted,
-                            ),
+                              HzType.body,
+                              c.text,
+                            ).copyWith(fontWeight: FontWeight.w600),
                           ),
-                      ],
+                          if (subtitle case final s?)
+                            Text(
+                              s,
+                              style: horizontTextStyle(
+                                HzType.caption,
+                                c.textMuted,
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-                  if (trailingText case final t?) ...[
-                    const SizedBox(width: HzSpace.s8),
-                    Text(t, style: hz.data.copyWith(color: c.textMuted)),
+                    if (trailingText case final t?) ...[
+                      const SizedBox(width: HzSpace.s8),
+                      Text(t, style: hz.data.copyWith(color: c.textMuted)),
+                    ],
+                    if (trailing case final t?) ...[
+                      const SizedBox(width: HzSpace.s4),
+                      t,
+                    ],
                   ],
-                  if (trailing case final t?) ...[
-                    const SizedBox(width: HzSpace.s4),
-                    t,
-                  ],
-                ],
+                ),
               ),
             ),
           ),
